@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a3a2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Hajj Guide — دليل الحج</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1f16;
+    --surface: #152b1e;
+    --surface2: #1c3828;
+    --surface3: #233f2f;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6330;
+    --green: #2e7d52;
+    --green-light: #4caf80;
+    --text: #f0ede4;
+    --text-dim: #9db5a5;
+    --text-muted: #5a7a66;
+    --border: #2a4a38;
+    --accent: #b8860b;
+    --white: #ffffff;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(ellipse 600px 400px at 50% -100px, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 600px at -100px 50%, rgba(46,125,82,0.06) 0%, transparent 70%);
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; padding-bottom: 80px; }
+  .screen.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,31,22,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 20px;
+  }
+  .topbar-back {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--surface2); border: none; cursor: pointer;
+    color: var(--gold); font-size: 18px; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .topbar-back:active { background: var(--surface3); }
+  .topbar-title { font-size: 18px; font-weight: 700; color: var(--text); flex: 1; }
+  .topbar-subtitle { font-size: 12px; color: var(--text-dim); }
+  .topbar-arabic { font-family: 'Amiri', serif; font-size: 20px; color: var(--gold); }
+
+  /* ── HOME SCREEN ── */
+  .home-hero {
+    background: linear-gradient(160deg, var(--surface) 0%, var(--bg) 100%);
+    padding: 32px 20px 24px;
+    position: relative; overflow: hidden;
+  }
+  .home-hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .home-hero::after {
+    content: '☪';
+    position: absolute; top: 16px; right: 24px;
+    font-size: 80px; opacity: 0.06; color: var(--gold);
+    animation: spin 60s linear infinite;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-greeting { font-size: 13px; color: var(--text-dim); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .hero-title { font-size: 30px; font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 4px; }
+  .hero-arabic { font-family: 'Amiri', serif; font-size: 26px; color: var(--gold); margin-bottom: 12px; }
+  .hero-desc { font-size: 14px; color: var(--text-dim); line-height: 1.6; max-width: 280px; }
+
+  .hijri-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px; padding: 6px 14px; margin-top: 16px;
+    font-size: 13px; color: var(--gold-light);
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 430px; z-index: 200;
+    background: rgba(13,31,22,0.97); backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+  }
+  .nav-tab {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 10px 4px 12px;
+    background: none; border: none; cursor: pointer;
+    color: var(--text-muted); font-size: 10px; font-family: 'Nunito', sans-serif;
+    font-weight: 600; letter-spacing: 0.3px;
+    transition: color 0.2s;
+    gap: 4px;
+  }
+  .nav-tab.active { color: var(--gold); }
+  .nav-tab .tab-icon { font-size: 20px; transition: transform 0.2s; }
+  .nav-tab.active .tab-icon { transform: scale(1.15); }
+
+  /* ── SECTION CARDS ── */
+  .section-grid { padding: 20px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 14px;
+    cursor: pointer; transition: all 0.2s;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .section-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .section-card:active { background: var(--surface2); transform: scale(0.97); }
+  .section-card:active::before { transform: scaleX(1); }
+  .card-icon { font-size: 28px; }
+  .card-label { font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.3; }
+  .card-sub { font-size: 11px; color: var(--text-dim); }
+  .card-count {
+    background: rgba(201,168,76,0.15); color: var(--gold);
+    border-radius: 20px; padding: 2px 8px;
+    font-size: 10px; font-weight: 700; align-self: flex-start;
+  }
+
+  .section-card.full-width { grid-column: span 2; flex-direction: row; align-items: center; }
+  .section-card.full-width .card-icon { font-size: 36px; }
+  .section-card.full-width .card-body { flex: 1; }
+
+  /* ── QUICK COUNTER ── */
+  .counter-bar {
+    margin: 0 16px 4px; padding: 16px;
+    background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .counter-display {
+    font-size: 42px; font-weight: 800; color: var(--gold);
+    font-variant-numeric: tabular-nums; min-width: 70px;
+  }
+  .counter-label { flex: 1; }
+  .counter-label p { font-size: 13px; color: var(--text-dim); }
+  .counter-label strong { font-size: 15px; color: var(--text); display: block; }
+  .counter-btn {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--gold); border: none; cursor: pointer;
+    font-size: 28px; color: var(--bg); font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+  }
+  .counter-btn:active { transform: scale(0.9); }
+  .counter-reset { background: none; border: 1px solid var(--border); color: var(--text-dim); font-size: 11px; padding: 4px 10px; border-radius: 8px; cursor: pointer; font-family: 'Nunito', sans-serif; }
+
+  /* ── LIST SCREEN ── */
+  .list-header { padding: 16px 20px 8px; }
+  .list-header p { font-size: 14px; color: var(--text-dim); line-height: 1.5; }
+
+  .step-list { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer; overflow: hidden;
+    transition: all 0.2s;
+  }
+  .step-card:active { background: var(--surface2); }
+  .step-header {
+    display: flex; align-items: center; gap: 14px; padding: 16px;
+  }
+  .step-num {
+    min-width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 800; color: var(--bg);
+  }
+  .step-info { flex: 1; }
+  .step-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .step-arabic { font-family: 'Amiri', serif; font-size: 16px; color: var(--gold); }
+  .step-day { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
+  .step-chevron { color: var(--text-muted); font-size: 16px; transition: transform 0.3s; }
+  .step-card.expanded .step-chevron { transform: rotate(90deg); }
+
+  .step-body {
+    display: none; padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+    animation: slideDown 0.25s ease;
+  }
+  @keyframes slideDown { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:none; } }
+  .step-card.expanded .step-body { display: block; }
+
+  .step-desc { font-size: 13px; color: var(--text-dim); line-height: 1.7; margin: 12px 0; }
+  .step-tag {
+    display: inline-block; background: rgba(46,125,82,0.2); color: var(--green-light);
+    border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 600; margin: 2px;
+  }
+  .step-tag.obligatory { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .step-tag.sunnah { background: rgba(46,125,82,0.15); color: var(--green-light); }
+  .step-tag.forbidden { background: rgba(180,50,50,0.15); color: #e07070; }
+
+  /* ── DUA SCREEN ── */
+  .dua-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 0 16px 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dua-card:active { background: var(--surface2); }
+  .dua-header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .dua-num {
+    min-width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: var(--gold);
+  }
+  .dua-info { flex: 1; }
+  .dua-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .dua-when { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+  .dua-body { display: none; padding: 0 16px 16px; }
+  .dua-card.expanded .dua-body { display: block; }
+  .dua-arabic {
+    font-family: 'Amiri', serif; font-size: 22px; color: var(--gold-light);
+    line-height: 1.9; text-align: right; direction: rtl;
+    background: rgba(201,168,76,0.05); border: 1px solid rgba(201,168,76,0.12);
+    border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 10px;
+  }
+  .dua-transliteration { font-size: 13px; color: var(--green-light); font-style: italic; line-height: 1.7; margin-bottom: 8px; }
+  .dua-translation { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
+  .dua-source { font-size: 11px; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+
+  /* ── NUSUK SCREEN ── */
+  .nusuk-intro {
+    margin: 0 16px 16px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(46,125,82,0.08));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: var(--radius); padding: 16px;
+  }
+  .nusuk-intro h3 { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .nusuk-intro p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+  .nusuk-steps { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+  .nusuk-step {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .nusuk-step:active { background: var(--surface2); }
+  .nusuk-step-header { display: flex; align-items: flex-start; gap: 12px; }
+  .nusuk-icon {
+    width: 40px; height: 40px; border-radius: var(--radius-sm);
+    background: var(--surface2); display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .nusuk-step-info { flex: 1; }
+  .nusuk-step-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .nusuk-step-sub { font-size: 12px; color: var(--text-dim); }
+  .nusuk-expand { color: var(--text-muted); font-size: 16px; margin-top: 2px; transition: transform 0.3s; }
+  .nusuk-step.expanded .nusuk-expand { transform: rotate(90deg); }
+  .nusuk-detail {
+    display: none; margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .nusuk-step.expanded .nusuk-detail { display: block; }
+  .nusuk-detail p { font-size: 13px; color: var(--text-dim); line-height: 1.7; margin-bottom: 8px; }
+  .nusuk-checklist { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .nusuk-checklist li {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 13px; color: var(--text-dim); line-height: 1.5;
+  }
+  .nusuk-checklist li::before { content: '✓'; color: var(--green-light); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .nusuk-checklist li.warn::before { content: '!'; color: var(--gold); }
+  .nusuk-checklist li.link { cursor: pointer; color: var(--gold); }
+  .nusuk-checklist li.link::before { content: '→'; color: var(--gold); }
+  .nusuk-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.15); color: var(--gold);
+    border-radius: 6px; padding: 3px 10px; font-size: 11px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  /* ── PILLARS/WAJIBAT SCREEN ── */
+  .pillars-section { padding: 0 16px 12px; }
+  .pillars-title {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text-muted);
+    padding: 16px 0 10px;
+  }
+  .pillar-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .pillar-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .pillar-dot.rukn { background: var(--gold); }
+  .pillar-dot.wajib { background: var(--green-light); }
+  .pillar-dot.sunnah { background: var(--text-muted); }
+  .pillar-text { flex: 1; }
+  .pillar-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .pillar-arabic { font-family: 'Amiri', serif; font-size: 15px; color: var(--gold-light); }
+  .pillar-desc { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+  /* ── UTILITIES ── */
+  .section-heading { 
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text-muted);
+    padding: 16px 20px 8px;
+  }
+  .divider { height: 1px; background: var(--border); margin: 4px 16px 12px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .info-box {
+    margin: 0 16px 12px;
+    background: rgba(46,125,82,0.08); border-left: 3px solid var(--green);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 12px 14px; font-size: 13px; color: var(--text-dim); line-height: 1.6;
+  }
+  .info-box strong { color: var(--green-light); }
+  .warn-box {
+    margin: 0 16px 12px;
+    background: rgba(201,168,76,0.08); border-left: 3px solid var(--gold-dim);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 12px 14px; font-size: 13px; color: var(--text-dim); line-height: 1.6;
+  }
+  .warn-box strong { color: var(--gold); }
+  .spacer { height: 12px; }
+
+  /* scroll */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     HOME SCREEN
+════════════════════════════════════════ -->
+<div id="screen-home" class="screen active">
+  <div class="home-hero">
+    <div class="hero-greeting">Complete Guide</div>
+    <div class="hero-title">Hajj Guide</div>
+    <div class="hero-arabic">دليل الحج الشامل</div>
+    <div class="hero-desc">Step-by-step actions, duas, and how to complete your Nusuk registration.</div>
+    <div class="hijri-badge">☪ Dhul Hijjah 1446 AH</div>
+  </div>
+
+  <!-- Tasbeeh Counter -->
+  <div class="spacer"></div>
+  <div class="section-heading">Tasbeeh Counter — تسبيح</div>
+  <div class="counter-bar">
+    <div class="counter-display" id="tasbeeh-count">0</div>
+    <div class="counter-label">
+      <strong id="tasbeeh-dhikr">سُبْحَانَ اللهِ</strong>
+      <p id="tasbeeh-label">Subhan Allah</p>
+      <button class="counter-reset" onclick="nextDhikr()">Next Dhikr ↻</button>
+    </div>
+    <button class="counter-btn" onclick="incrementCounter()">+</button>
+  </div>
+
+  <!-- Main Sections -->
+  <div class="section-heading">Sections</div>
+  <div class="section-grid">
+    <div class="section-card full-width" onclick="goto('screen-overview')">
+      <div class="card-icon">🕋</div>
+      <div class="card-body">
+        <div class="card-label">Hajj Overview & Types</div>
+        <div class="card-sub">Ifrad, Qiran, Tamattu'</div>
+      </div>
+      <div>›</div>
+    </div>
+    <div class="section-card" onclick="goto('screen-pillars')">
+      <div class="card-icon">⚖️</div>
+      <div class="card-label">Pillars & Obligations</div>
+      <div class="card-sub">Arkan & Wajibat</div>
+      <div class="card-count">6 Pillars</div>
+    </div>
+    <div class="section-card" onclick="goto('screen-steps')">
+      <div class="card-icon">🗓️</div>
+      <div class="card-label">Day-by-Day Actions</div>
+      <div class="card-sub">8–13 Dhul Hijjah</div>
+      <div class="card-count">6 Days</div>
+    </div>
+    <div class="section-card" onclick="goto('screen-duas')">
+      <div class="card-icon">🤲</div>
+      <div class="card-label">Duas & Adhkar</div>
+      <div class="card-sub">Essential supplications</div>
+      <div class="card-count">20+ Duas</div>
+    </div>
+    <div class="section-card" onclick="goto('screen-prohibitions')">
+      <div class="card-icon">🚫</div>
+      <div class="card-label">Prohibitions</div>
+      <div class="card-sub">Mahzurat during Ihram</div>
+      <div class="card-count">10 Rules</div>
+    </div>
+    <div class="section-card full-width" onclick="goto('screen-nusuk')" style="border-color: var(--gold-dim);">
+      <div class="card-icon">📱</div>
+      <div class="card-body">
+        <div class="card-label">Nusuk App Guide</div>
+        <div class="card-sub">Registration, Hajj permit, services</div>
+      </div>
+      <div style="color:var(--gold);">›</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     OVERVIEW SCREEN
+════════════════════════════════════════ -->
+<div id="screen-overview" class="screen">
+  <div class="topbar">
+    <button class="topbar-back" onclick="goBack()">‹</button>
+    <div>
+      <div class="topbar-title">Hajj Overview</div>
+      <div class="topbar-subtitle">Types & Basics</div>
+    </div>
+    <div class="topbar-arabic">الحج</div>
+  </div>
+
+  <div class="info-box">
+    <strong>What is Hajj?</strong> Hajj is the fifth pillar of Islam — an annual pilgrimage to Makkah obligatory once in a lifetime for every Muslim who is physically and financially able. It occurs in Dhul Hijjah (12th Islamic month).
+  </div>
+
+  <div class="section-heading">The 3 Types of Hajj</div>
+
+  <div class="step-list">
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-info">
+          <div class="step-title">Hajj Tamattu' — حج التمتع</div>
+          <div class="step-day">Most common for overseas pilgrims</div>
+        </div>
+        <div class="step-chevron">›</div>
+      </div>
+      <div class="step-body">
+        <div class="step-desc">Perform Umrah first during the Hajj months, exit Ihram, then re-enter Ihram on 8 Dhul Hijjah for Hajj. A <em>hady</em> (sacrificial animal) is required. This is the most recommended type for those travelling from outside Makkah.</div>
+        <div class="badge-row">
+          <span class="step-tag obligatory">Requires Hady</span>
+          <span class="step-tag sunnah">Recommended</span>
+        </div>
+      </div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-info">
+          <div class="step-title">Hajj Ifrad — حج الإفراد</div>
+          <div class="step-day">For those already in Makkah</div>
+        </div>
+        <div class="step-chevron">›</div>
+      </div>
+      <div class="step-body">
+        <div class="step-desc">Enter Ihram solely for Hajj from the Miqat. No Umrah is performed before Hajj. No hady is obligatory, though it is recommended. The pilgrim remains in Ihram until the Day of Sacrifice.</div>
+        <div class="badge-row">
+          <span class="step-tag sunnah">No Hady Required</span>
+        </div>
+      </div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-info">
+          <div class="step-title">Hajj Qiran — حج القران</div>
+          <div class="step-day">Combined Umrah + Hajj in one Ihram</div>
+        </div>
+        <div class="step-chevron">›</div>
+      </div>
+      <div class="step-body">
+        <div class="step-desc">Enter Ihram with the intention for both Umrah and Hajj simultaneously, without exiting Ihram between them. A hady is required. The pilgrim performs all Umrah rites followed directly by Hajj rites.</div>
+        <div class="badge-row">
+          <span class="step-tag obligatory">Requires Hady</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-heading">Ihram — الإحرام</div>
+  <div class="info-box">
+    <strong>Men:</strong> Two white unstitched sheets (izar + rida). <strong>Women:</strong> Normal modest clothing, face uncovered. Intentions made at the Miqat boundary. Talbiyah recited immediately after.
+  </div>
+  <div class="warn-box">
+    <strong>The Miqat boundaries:</strong> Dhul Hulayfah (Madinah route) · Juhfah (N/W) · Qarn al-Manazil (Najd) · Yalamlam (Yemen) · Dhat Irq (Iraq/East). Do not pass without Ihram.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PILLARS SCREEN
+════════════════════════════════════════ -->
+<div id="screen-pillars" class="screen">
+  <div class="topbar">
+    <button class="topbar-back" onclick="goBack()">‹</button>
+    <div>
+      <div class="topbar-title">Pillars & Obligations</div>
+      <div class="topbar-subtitle">Arkan, Wajibat & Sunnah</div>
+    </div>
+  </div>
+
+  <div class="warn-box" style="margin-top:16px">
+    <strong>Key Principle:</strong> Missing a Pillar (Rukn) invalidates Hajj. Missing an Obligation (Wajib) requires expiation (dam/fidyah). Missing a Sunnah has no penalty.
+  </div>
+
+  <div class="pillars-section">
+    <div class="pillars-title">🟡 Pillars (Arkan) — الأركان</div>
+    <div class="pillar-card"><div class="pillar-dot rukn"></div><div class="pillar-text"><div class="pillar-name">1. Ihram</div><div class="pillar-arabic">الإحرام</div><div class="pillar-desc">Entering the sacred state with intention</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot rukn"></div><div class="pillar-text"><div class="pillar-name">2. Wuquf at Arafah</div><div class="pillar-arabic">الوقوف بعرفة</div><div class="pillar-desc">Standing at Arafah on 9 Dhul Hijjah — the greatest pillar</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot rukn"></div><div class="pillar-text"><div class="pillar-name">3. Tawaf al-Ifadah</div><div class="pillar-arabic">طواف الإفاضة</div><div class="pillar-desc">7 circuits of the Kaabah after Arafah</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot rukn"></div><div class="pillar-text"><div class="pillar-name">4. Sa'i</div><div class="pillar-arabic">السعي</div><div class="pillar-desc">Walking 7 times between Safa and Marwah</div></div></div>
+
+    <div class="pillars-title">🟢 Obligations (Wajibat) — الواجبات</div>
+    <div class="pillar-card"><div class="pillar-dot wajib"></div><div class="pillar-text"><div class="pillar-name">Ihram from the Miqat</div><div class="pillar-desc">Enter Ihram at or before the Miqat boundary</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot wajib"></div><div class="pillar-text"><div class="pillar-name">Stay at Arafah until sunset</div><div class="pillar-desc">Wuquf must include part of the night</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot wajib"></div><div class="pillar-text"><div class="pillar-name">Overnight stay at Muzdalifah</div><div class="pillar-desc">At least until after midnight of 10 Dhul Hijjah</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot wajib"></div><div class="pillar-text"><div class="pillar-name">Stoning the Jamarat</div><div class="pillar-arabic">رمي الجمرات</div><div class="pillar-desc">7 pebbles each time, all three days of Tashreeq</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot wajib"></div><div class="pillar-text"><div class="pillar-name">Shaving/Cutting Hair (Halq/Taqseer)</div><div class="pillar-arabic">الحلق أو التقصير</div><div class="pillar-desc">Shaving preferred; cutting at least 3 fingers' length for women</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot wajib"></div><div class="pillar-text"><div class="pillar-name">Overnight stays at Mina</div><div class="pillar-desc">11, 12, (and 13) Dhul Hijjah nights</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot wajib"></div><div class="pillar-text"><div class="pillar-name">Tawaf al-Wada' (Farewell Tawaf)</div><div class="pillar-arabic">طواف الوداع</div><div class="pillar-desc">Last act before departing Makkah (waived for menstruating women)</div></div></div>
+
+    <div class="pillars-title">⚪ Key Sunnah Acts</div>
+    <div class="pillar-card"><div class="pillar-dot sunnah"></div><div class="pillar-text"><div class="pillar-name">Tawaf al-Qudum</div><div class="pillar-desc">Arrival tawaf upon reaching Makkah</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot sunnah"></div><div class="pillar-text"><div class="pillar-name">Staying at Mina on 8th (Tarwiyah)</div><div class="pillar-desc">Day of Tarwiyah before heading to Arafah</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot sunnah"></div><div class="pillar-text"><div class="pillar-name">Ghusl for Ihram</div><div class="pillar-desc">Ritual bath before entering Ihram state</div></div></div>
+    <div class="pillar-card"><div class="pillar-dot sunnah"></div><div class="pillar-text"><div class="pillar-name">Istilam of the Black Stone</div><div class="pillar-desc">Kissing or gesturing toward the Black Stone</div></div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     STEPS SCREEN
+════════════════════════════════════════ -->
+<div id="screen-steps" class="screen">
+  <div class="topbar">
+    <button class="topbar-back" onclick="goBack()">‹</button>
+    <div>
+      <div class="topbar-title">Day-by-Day Actions</div>
+      <div class="topbar-subtitle">8–13 Dhul Hijjah</div>
+    </div>
+  </div>
+
+  <div class="list-header">
+    <p>Follow each step in order. Tap any day to expand detailed actions and rulings.</p>
+  </div>
+  <div class="spacer"></div>
+
+  <div class="step-list">
+
+    <!-- DAY 8 -->
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-num" style="background: linear-gradient(135deg,#5a6830,#8a9f50);">8</div>
+        <div class="step-info">
+          <div class="step-title">Day of Tarwiyah — يوم التروية</div>
+          <div class="step-arabic">8 Dhul Hijjah</div>
+          <div class="step-day">Ihram → Mina → Overnight</div>
+        </div>
+        <div class="step-chevron">›</div>
+      </div>
+      <div class="step-body">
+        <div class="step-desc">
+          <strong style="color:var(--text)">1. Perform Ghusl & Ihram:</strong> Take a ritual bath. Men put on two white sheets. Women wear modest clothing. Make intention for Hajj (or Tamattu'/Ifrad/Qiran). Recite Talbiyah continuously.<br><br>
+          <strong style="color:var(--text)">2. Talbiyah:</strong> "Labbayk Allahumma Labbayk…" — recite aloud (men) from Ihram until stoning on Day 10.<br><br>
+          <strong style="color:var(--text)">3. Travel to Mina:</strong> Proceed to Mina before Dhuhr. Shorten prayers (Qasr) but do not combine. Pray Dhuhr, Asr, Maghrib, Isha, and Fajr of Day 9 there.<br><br>
+          <strong style="color:var(--text)">4. Overnight at Mina:</strong> This is Sunnah. Spend the night in remembrance and rest.
+        </div>
+        <div class="badge-row">
+          <span class="step-tag sunnah">Sunnah: Stay in Mina</span>
+          <span class="step-tag obligatory">Ihram Required</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 9 -->
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-num" style="background: linear-gradient(135deg,#c9a84c,#e8c97a); color:#1a1a1a">9</div>
+        <div class="step-info">
+          <div class="step-title">Day of Arafah — يوم عرفة</div>
+          <div class="step-arabic">9 Dhul Hijjah — THE GREATEST DAY</div>
+          <div class="step-day">Mina → Arafah → Muzdalifah</div>
+        </div>
+        <div class="step-chevron">›</div>
+      </div>
+      <div class="step-body">
+        <div class="step-desc">
+          <strong style="color:var(--gold)">⭐ MOST IMPORTANT DAY OF HAJJ</strong><br><br>
+          <strong style="color:var(--text)">1. Travel to Arafah:</strong> After Fajr, proceed to Arafah (the plain, NOT just Jabal al-Rahmah). Arrive before noon.<br><br>
+          <strong style="color:var(--text)">2. Wuquf (Standing):</strong> From Dhuhr until sunset. Pray Dhuhr and Asr combined, shortened (2 rak'ahs each) at Dhuhr time. Face Qiblah. Engage in dua, dhikr, Quran recitation, and talbiyah.<br><br>
+          <strong style="color:var(--text)">3. MUST stay until after sunset:</strong> This is obligatory. Leaving before sunset requires a dam (expiation).<br><br>
+          <strong style="color:var(--text)">4. Travel to Muzdalifah:</strong> After sunset, depart calmly (not rushing). Pray Maghrib and Isha combined at Isha time upon arriving at Muzdalifah.<br><br>
+          <strong style="color:var(--text)">5. Collect pebbles:</strong> Collect at least 49 (or 70) pebbles (chickpea-sized) at Muzdalifah for the Jamarat. Sleep outdoors.
+        </div>
+        <div class="badge-row">
+          <span class="step-tag obligatory">Wuquf = Pillar</span>
+          <span class="step-tag obligatory">Stay until sunset</span>
+          <span class="step-tag obligatory">Overnight Muzdalifah</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 10 -->
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-num" style="background: linear-gradient(135deg,#8b1a1a,#c44);">10</div>
+        <div class="step-info">
+          <div class="step-title">Day of Sacrifice — يوم النحر</div>
+          <div class="step-arabic">10 Dhul Hijjah — Eid al-Adha</div>
+          <div class="step-day">Muzdalifah → Mina (4 acts)</div>
+        </div>
+        <div class="step-chevron">›</div>
+      </div>
+      <div class="step-body">
+        <div class="step-desc">
+          <strong style="color:var(--text)">Perform in this order (preferred):</strong><br><br>
+          <strong style="color:var(--text)">1. Stone Jamrat al-Aqabah:</strong> Return to Mina. Stone the large pillar (al-Aqabah only) with 7 pebbles, saying "Allahu Akbar" with each throw. After stoning, stop reciting Talbiyah.<br><br>
+          <strong style="color:var(--text)">2. Slaughter Hady:</strong> Sacrifice your animal (obligatory for Tamattu' and Qiran). Can authorise an agent to do this on your behalf.<br><br>
+          <strong style="color:var(--text)">3. Halq or Taqseer:</strong> Men — shave the head completely (preferred) or cut hair. Women — cut a finger's width from the end of their hair. This ends the First Tahallul (most Ihram restrictions lift, except intimacy).<br><br>
+          <strong style="color:var(--text)">4. Tawaf al-Ifadah + Sa'i:</strong> Go to the Haram. Perform 7 circuits (Tawaf al-Ifadah — a pillar). Then perform Sa'i (7 laps between Safa and Marwah). After this, Second Tahallul — all restrictions lift including intimacy.
+        </div>
+        <div class="badge-row">
+          <span class="step-tag obligatory">1st: Stone Aqabah</span>
+          <span class="step-tag obligatory">2nd: Hady</span>
+          <span class="step-tag obligatory">3rd: Halq/Taqseer</span>
+          <span class="step-tag obligatory">4th: Tawaf al-Ifadah</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAYS 11-12 -->
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-num">11</div>
+        <div class="step-info">
+          <div class="step-title">Tashreeq Days — أيام التشريق</div>
+          <div class="step-arabic">11–12 Dhul Hijjah (+ 13th)</div>
+          <div class="step-day">Mina → Stone all 3 Jamarat</div>
+        </div>
+        <div class="step-chevron">›</div>
+      </div>
+      <div class="step-body">
+        <div class="step-desc">
+          <strong style="color:var(--text)">Each day (11, 12, and optionally 13):</strong><br><br>
+          Stone all three pillars in order:<br>
+          • <strong style="color:var(--text)">Jamrat al-Sughra</strong> (small) — 7 pebbles + Takbeer<br>
+          • <strong style="color:var(--text)">Jamrat al-Wusta</strong> (middle) — 7 pebbles + Takbeer<br>
+          • <strong style="color:var(--text)">Jamrat al-Aqabah</strong> (large) — 7 pebbles + Takbeer<br><br>
+          Best time: After Dhuhr (Zawaal). Face Qiblah after each small/middle pillar and make dua.<br><br>
+          <strong style="color:var(--text)">Nafr al-Awwal:</strong> If you leave on 12th after stoning (before sunset), this is permissible. Staying the 13th and stoning again is better (Nafr al-Thani).
+        </div>
+        <div class="badge-row">
+          <span class="step-tag obligatory">Stone after Zawaal</span>
+          <span class="step-tag sunnah">Stay 13th = better</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAREWELL TAWAF -->
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header">
+        <div class="step-num">✓</div>
+        <div class="step-info">
+          <div class="step-title">Tawaf al-Wada' — طواف الوداع</div>
+          <div class="step-arabic">Farewell Tawaf</div>
+          <div class="step-day">Final act before leaving Makkah</div>
+        </div>
+        <div class="step-chevron">›</div>
+      </div>
+      <div class="step-body">
+        <div class="step-desc">
+          Perform 7 final circuits of the Kaabah before departing Makkah. This is obligatory (Wajib) — missing it requires a dam (expiation). It should be your last act in Makkah.<br><br>
+          After Tawaf al-Wada', do not stay long in Makkah for worldly reasons. If a menstruating woman cannot perform it, she is excused.
+        </div>
+        <div class="badge-row"><span class="step-tag obligatory">Wajib</span><span class="step-tag sunnah">Last act in Makkah</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     DUAS SCREEN
+════════════════════════════════════════ -->
+<div id="screen-duas" class="screen">
+  <div class="topbar">
+    <button class="topbar-back" onclick="goBack()">‹</button>
+    <div>
+      <div class="topbar-title">Duas & Adhkar</div>
+      <div class="topbar-subtitle">Essential Supplications</div>
+    </div>
+    <div class="topbar-arabic">الأدعية</div>
+  </div>
+  <div class="spacer"></div>
+
+  <!-- Talbiyah -->
+  <div class="section-heading">The Talbiyah — التلبية</div>
+  <div class="dua-card expanded" onclick="toggleDua(this)">
+    <div class="dua-header">
+      <div class="dua-num">⭐</div>
+      <div class="dua-info">
+        <div class="dua-title">Talbiyah — The Hajj Chant</div>
+        <div class="dua-when">From Ihram until stoning on Day 10</div>
+      </div>
+      <div style="color:var(--text-muted)">›</div>
+    </div>
+    <div class="dua-body">
+      <div class="dua-arabic">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لاَ شَرِيكَ لَكَ</div>
+      <div class="dua-transliteration">Labbayk Allāhumma labbayk, labbayk lā shareeka laka labbayk, innal-hamda wan-ni'mata laka wal-mulk, lā shareeka lak</div>
+      <div class="dua-translation">Here I am O Allah, here I am. Here I am, You have no partner, here I am. Verily all praise and grace belong to You, and sovereignty too. You have no partner.</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Ihram & Arrival</div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">1</div><div class="dua-info"><div class="dua-title">Intention for Ihram (Tamattu')</div><div class="dua-when">At the Miqat</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">لَبَّيْكَ اللَّهُمَّ بِحَجٍّ</div>
+      <div class="dua-transliteration">Labbayk Allāhumma bi Hajj</div>
+      <div class="dua-translation">Here I am O Allah, (in response to Your call) for Hajj.</div>
+    </div>
+  </div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">2</div><div class="dua-info"><div class="dua-title">On Seeing the Ka'bah</div><div class="dua-when">First sight of the Ka'bah</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، فَحَيِّنَا رَبَّنَا بِالسَّلَامِ</div>
+      <div class="dua-transliteration">Allāhumma anta as-salāmu wa minka as-salāmu, fa-hayyinā rabbanā bi as-salām</div>
+      <div class="dua-translation">O Allah, You are Peace and from You comes peace, so greet us, our Lord, with peace.</div>
+    </div>
+  </div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">3</div><div class="dua-info"><div class="dua-title">Beginning Tawaf</div><div class="dua-when">At the Black Stone to start each circuit</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">بِسْمِ اللهِ وَاللهُ أَكْبَرُ</div>
+      <div class="dua-transliteration">Bismillāhi wallāhu akbar</div>
+      <div class="dua-translation">In the Name of Allah, and Allah is the Greatest.</div>
+    </div>
+  </div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">4</div><div class="dua-info"><div class="dua-title">Between the Yemeni Corner & Black Stone</div><div class="dua-when">Last stretch of each tawaf circuit</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+      <div class="dua-transliteration">Rabbanā ātinā fid-dunyā hasanah, wa fil-ākhirati hasanah, wa qinā 'adhāban-nār</div>
+      <div class="dua-translation">Our Lord! Grant us good in this world and good in the Hereafter, and save us from the punishment of the Fire.</div>
+      <div class="dua-source">Quran 2:201 — Recited between Rukn Yamani and Black Stone</div>
+    </div>
+  </div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">5</div><div class="dua-info"><div class="dua-title">2 Rak'ahs after Tawaf</div><div class="dua-when">At Maqam Ibrahim</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى</div>
+      <div class="dua-transliteration">Wattakhidhū min maqāmi Ibrāhīma muṣallā</div>
+      <div class="dua-translation">"And take the Station of Ibrahim as a place of prayer." (Quran 2:125) — Recite before praying 2 rak'ahs.</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Sa'i — الصفا والمروة</div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">6</div><div class="dua-info"><div class="dua-title">On Mounting Safa</div><div class="dua-when">At the start of each Sa'i at Safa</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ... أَبْدَأُ بِمَا بَدَأَ اللهُ بِهِ</div>
+      <div class="dua-transliteration">Innaṣ-ṣafā wal-marwata min sha'ā'irillāh... abd'u bimā bada'allāhu bih</div>
+      <div class="dua-translation">Indeed Safa and Marwah are among the rites of Allah... I begin with what Allah began with.</div>
+    </div>
+  </div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">7</div><div class="dua-info"><div class="dua-title">Dua on Safa & Marwah</div><div class="dua-when">Facing Qiblah atop each hill — 3×</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الأَحْزَابَ وَحْدَهُ</div>
+      <div class="dua-transliteration">Lā ilāha illallāhu wahdahu lā shareeka lahu, lahul-mulku wa lahul-hamdu wa huwa 'alā kulli shay'in qadeer. Lā ilāha illallāhu wahdah, anjaza wa'dah, wa naṣara 'abdah, wa hazamal-ahzāba wahdah</div>
+      <div class="dua-translation">There is no god but Allah, alone without partner, to Him belongs dominion and praise, and He has power over all things. There is no god but Allah alone; He fulfilled His promise, gave victory to His servant, and defeated the confederates alone.</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Arafah — عرفات</div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">8</div><div class="dua-info"><div class="dua-title">Best Dua at Arafah</div><div class="dua-when">Throughout wuquf — repeat often</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+      <div class="dua-transliteration">Lā ilāha illallāhu wahdahu lā shareeka lahu, lahul-mulku wa lahul-hamdu wa huwa 'alā kulli shay'in qadeer</div>
+      <div class="dua-translation">There is no god but Allah alone, without partner, to Him belongs sovereignty and praise, and He has power over all things.</div>
+      <div class="dua-source">Reported in Tirmidhi — "The best dua is the dua of the Day of Arafah"</div>
+    </div>
+  </div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">9</div><div class="dua-info"><div class="dua-title">General Dua at Arafah</div><div class="dua-when">During wuquf — personal heartfelt dua</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَتُبْ عَلَيَّ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ</div>
+      <div class="dua-transliteration">Allāhumma-ghfir lī, war-ḥamnī, wa tub 'alayy, innaka anta at-tawwābu ar-raḥeem</div>
+      <div class="dua-translation">O Allah, forgive me, have mercy on me, and accept my repentance; verily You are the Acceptor of repentance, the Most Merciful.</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Jamarat & Sacrifice</div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">10</div><div class="dua-info"><div class="dua-title">Stoning the Jamarat</div><div class="dua-when">With each pebble thrown</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">بِسْمِ اللهِ وَاللهُ أَكْبَرُ</div>
+      <div class="dua-transliteration">Bismillāhi wallāhu akbar</div>
+      <div class="dua-translation">In the Name of Allah, and Allah is the Greatest.</div>
+      <div class="dua-source">Said while throwing each pebble</div>
+    </div>
+  </div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">11</div><div class="dua-info"><div class="dua-title">After Stoning Small & Middle Jamarat</div><div class="dua-when">Face Qiblah and make dua</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">اللَّهُمَّ اجْعَلْهُ حَجًّا مَبْرُورًا وَذَنْبًا مَغْفُورًا</div>
+      <div class="dua-transliteration">Allāhumma-j'alhu hajjan mabrūran wa dhanban maghfūrā</div>
+      <div class="dua-translation">O Allah, make this an accepted Hajj and forgiven sins.</div>
+    </div>
+  </div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">12</div><div class="dua-info"><div class="dua-title">At the Time of Slaughter</div><div class="dua-when">Before slaughtering the hady</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">بِسْمِ اللهِ وَاللهُ أَكْبَرُ، اللَّهُمَّ مِنْكَ وَلَكَ، اللَّهُمَّ تَقَبَّلْ مِنِّي</div>
+      <div class="dua-transliteration">Bismillāhi wallāhu akbar, Allāhumma minka wa lak, Allāhumma taqabbal minnee</div>
+      <div class="dua-translation">In the Name of Allah and Allah is the Greatest. O Allah, from You and for You. O Allah, accept this from me.</div>
+    </div>
+  </div>
+
+  <div class="section-heading">Madinah Ziyarah</div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">13</div><div class="dua-info"><div class="dua-title">Salutation at the Prophet's Grave ﷺ</div><div class="dua-when">At the Rawdah, Masjid al-Nabawi</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">اَلسَّلَامُ عَلَيْكَ يَا رَسُولَ اللهِ، اَلسَّلَامُ عَلَيْكَ يَا نَبِيَّ اللهِ</div>
+      <div class="dua-transliteration">As-salāmu 'alayka yā rasūlallāh, as-salāmu 'alayka yā nabiyyallāh</div>
+      <div class="dua-translation">Peace be upon you, O Messenger of Allah. Peace be upon you, O Prophet of Allah.</div>
+    </div>
+  </div>
+
+  <div class="dua-card" onclick="toggleDua(this)">
+    <div class="dua-header"><div class="dua-num">14</div><div class="dua-info"><div class="dua-title">Dua for Accepted Hajj</div><div class="dua-when">Throughout the journey — anytime</div></div><div style="color:var(--text-muted)">›</div></div>
+    <div class="dua-body">
+      <div class="dua-arabic">اللَّهُمَّ تَقَبَّلْ مِنَّا، إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ</div>
+      <div class="dua-transliteration">Allāhumma taqabbal minnā, innaka anta as-samī'ul-'aleem</div>
+      <div class="dua-translation">O Allah, accept from us; indeed You are the All-Hearing, All-Knowing.</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PROHIBITIONS SCREEN
+════════════════════════════════════════ -->
+<div id="screen-prohibitions" class="screen">
+  <div class="topbar">
+    <button class="topbar-back" onclick="goBack()">‹</button>
+    <div>
+      <div class="topbar-title">Ihram Prohibitions</div>
+      <div class="topbar-subtitle">Mahzurat — المحظورات</div>
+    </div>
+  </div>
+
+  <div class="warn-box" style="margin-top:16px">
+    <strong>Important:</strong> Violations may require expiation (fidyah/dam/kaffarah). Some violations invalidate Hajj. Consult a scholar for serious breaches.
+  </div>
+
+  <div class="step-list">
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">1. Sexual Intercourse</div><div class="step-day">Most severe — can invalidate Hajj</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">Intercourse before the First Tahallul (stoning + halq/taqseer) invalidates the Hajj. The pilgrim must complete the Hajj, offer a camel as expiation, and make up the Hajj next year.</div><div class="badge-row"><span class="step-tag forbidden">Invalidates Hajj</span></div></div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">2. Cutting Hair or Nails</div><div class="step-day">For men and women</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">Removing hair from the head or body, or cutting nails, is forbidden during Ihram. If done due to necessity (illness, pain), a fidyah is required: fast 3 days, feed 6 poor people, or sacrifice a sheep.</div><div class="badge-row"><span class="step-tag forbidden">Fidyah Required</span></div></div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">3. Wearing Stitched Clothing (Men)</div><div class="step-day">Men only</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">Men must not wear shirts, trousers, underwear, turbans, or caps — any sewn garment that fits the body's shape. Exception: if unavailable, men may wear trousers and shoes (not sandals) but owe fidyah.</div><div class="badge-row"><span class="step-tag forbidden">Men Only</span></div></div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">4. Covering the Head (Men)</div><div class="step-day">Men only — even in sleep</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">Men must not cover their heads with any cloth, hat, umbrella resting on the head, or similar item. Using an umbrella held by hand is permissible. Women must NOT cover their faces or hands (though this is scholarly debated).</div></div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">5. Using Perfume / Fragrance</div><div class="step-day">Both men and women</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">No perfume on body, hair, clothing, or food. Scented soap and shampoo must be avoided. If perfume was applied before Ihram, it may remain — do not wash it off. Scented deodorants and fragrant oils are forbidden.</div><div class="badge-row"><span class="step-tag forbidden">Fidyah if violated</span></div></div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">6. Killing Game / Hunting</div><div class="step-day">Land animals only</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">Hunting or helping others hunt land animals is forbidden. Sea animals are permissible. If hunting occurs, the expiation is: sacrifice an equivalent animal, or feed the poor its value, or fast equivalent days.</div></div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">7. Marriage Contract</div><div class="step-day">Both spouses</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">Contracting a marriage (nikah) during Ihram is forbidden and invalid if done. Existing marriages are not affected.</div></div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">8. Arousing Touch / Kissing</div><div class="step-day">Sexual intent</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">Kissing or touching one's spouse with desire is forbidden during Ihram. If this leads to ejaculation before the First Tahallul, Hajj may be affected. A dam is required.</div></div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">9. Fusooq & Jidal</div><div class="step-day">Quran 2:197</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">"Whoever undertakes Hajj shall refrain from sexual relations, wickedness, and quarrelling." Avoid all sins, arguments, insults, and immoral speech. Keep the tongue busy with dhikr and dua.</div><div class="badge-row"><span class="step-tag forbidden">Quran Command</span></div></div>
+    </div>
+    <div class="step-card" onclick="toggleStep(this)">
+      <div class="step-header"><div class="step-num" style="background:#c44;font-size:16px">✗</div><div class="step-info"><div class="step-title">10. Cutting/Uprooting Plants (Haram)</div><div class="step-day">Within the Haram boundary</div></div><div class="step-chevron">›</div></div>
+      <div class="step-body"><div class="step-desc">Within the boundaries of the Haram (not just during Ihram), it is forbidden to cut trees, uproot plants, or harm wildlife. This is a separate sanctity of the Haram itself.</div></div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     NUSUK SCREEN
+════════════════════════════════════════ -->
+<div id="screen-nusuk" class="screen">
+  <div class="topbar">
+    <button class="topbar-back" onclick="goBack()">‹</button>
+    <div>
+      <div class="topbar-title">Nusuk App Guide</div>
+      <div class="topbar-subtitle">نسك — Official Hajj Platform</div>
+    </div>
+    <div class="topbar-arabic">نسك</div>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <div class="nusuk-intro">
+    <h3>What is Nusuk? — ما هو نسك؟</h3>
+    <p>Nusuk is the official Saudi Ministry of Hajj & Umrah platform (app + website) for applying for Hajj permits, booking services, and managing your pilgrimage. All pilgrims must use it to obtain a Hajj permit (Tasreeh).</p>
+  </div>
+
+  <div class="warn-box">
+    <strong>Official app:</strong> Download "Nusuk: Hajj & Umrah" from the App Store or Google Play. Website: nusuk.sa — Beware of fraudulent copies.
+  </div>
+
+  <div class="nusuk-steps">
+
+    <div class="nusuk-step" onclick="toggleNusuk(this)">
+      <div class="nusuk-step-header">
+        <div class="nusuk-icon">📲</div>
+        <div class="nusuk-step-info">
+          <div class="nusuk-step-title">Step 1: Download & Register</div>
+          <div class="nusuk-step-sub">Create your Nusuk account</div>
+        </div>
+        <div class="nusuk-expand">›</div>
+      </div>
+      <div class="nusuk-detail">
+        <div class="nusuk-badge">First-Time Setup</div>
+        <ul class="nusuk-checklist">
+          <li>Download the official "Nusuk: Hajj & Umrah" app (Android/iOS)</li>
+          <li>Register with your email and mobile number</li>
+          <li>Enter your passport details accurately (must match travel documents)</li>
+          <li>Upload a clear passport-quality photo</li>
+          <li>Verify your phone number via OTP</li>
+          <li class="warn">Name must match your passport exactly — errors cause permit rejection</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nusuk-step" onclick="toggleNusuk(this)">
+      <div class="nusuk-step-header">
+        <div class="nusuk-icon">🪪</div>
+        <div class="nusuk-step-info">
+          <div class="nusuk-step-title">Step 2: Hajj Permit Application (Tasreeh)</div>
+          <div class="nusuk-step-sub">Apply for official Hajj permit</div>
+        </div>
+        <div class="nusuk-expand">›</div>
+      </div>
+      <div class="nusuk-detail">
+        <div class="nusuk-badge">Tasreeh — تصريح</div>
+        <p>The Hajj permit (Tasreeh) is mandatory. Without it, access to holy sites may be restricted.</p>
+        <ul class="nusuk-checklist">
+          <li>Select "Hajj" from the main menu after logging in</li>
+          <li>Choose your country and pilgrim category (domestic/international)</li>
+          <li>Select your Hajj package type (Tamattu', Ifrad, Qiran)</li>
+          <li>International pilgrims: apply through your country's official Hajj mission first — Nusuk links to it</li>
+          <li>Domestic pilgrims in Saudi Arabia: apply directly on Nusuk</li>
+          <li class="warn">Permits have quotas — apply early, especially from popular countries</li>
+          <li class="warn">Some countries allocate permits via lottery through national Hajj committees</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nusuk-step" onclick="toggleNusuk(this)">
+      <div class="nusuk-step-header">
+        <div class="nusuk-icon">📋</div>
+        <div class="nusuk-step-info">
+          <div class="nusuk-step-title">Step 3: Required Documents</div>
+          <div class="nusuk-step-sub">Prepare before applying</div>
+        </div>
+        <div class="nusuk-expand">›</div>
+      </div>
+      <div class="nusuk-detail">
+        <div class="nusuk-badge">Documentation</div>
+        <ul class="nusuk-checklist">
+          <li>Valid passport (min. 6 months validity from Hajj date)</li>
+          <li>Passport-size photo (white background, clear face)</li>
+          <li>Meningitis vaccination certificate (ACWY strain) — mandatory</li>
+          <li>Polio vaccination proof (required for some countries)</li>
+          <li>For women under 45: Mahram (male guardian) details required</li>
+          <li>Women 45+ may travel in organised groups without a mahram</li>
+          <li class="warn">COVID/health requirements may change — check nusuk.sa for current requirements</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nusuk-step" onclick="toggleNusuk(this)">
+      <div class="nusuk-step-header">
+        <div class="nusuk-icon">🏨</div>
+        <div class="nusuk-step-info">
+          <div class="nusuk-step-title">Step 4: Book Accommodation & Packages</div>
+          <div class="nusuk-step-sub">Makkah, Madinah, Mina camps</div>
+        </div>
+        <div class="nusuk-expand">›</div>
+      </div>
+      <div class="nusuk-detail">
+        <div class="nusuk-badge">Accommodation</div>
+        <ul class="nusuk-checklist">
+          <li>Use Nusuk to browse certified Hajj packages from licensed tour operators</li>
+          <li>Packages include: transport, accommodation near Haram, Mina tent, meals</li>
+          <li>Economy, comfort, and premium tiers available</li>
+          <li>Book Madinah stay separately if visiting before/after Hajj</li>
+          <li class="warn">Book early — Makkah hotels near the Haram fill up months in advance</li>
+          <li>Mina tents are assigned by the Saudi government via your package operator</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nusuk-step" onclick="toggleNusuk(this)">
+      <div class="nusuk-step-header">
+        <div class="nusuk-icon">✈️</div>
+        <div class="nusuk-step-info">
+          <div class="nusuk-step-title">Step 5: Visa & Travel</div>
+          <div class="nusuk-step-sub">Hajj visa application</div>
+        </div>
+        <div class="nusuk-expand">›</div>
+      </div>
+      <div class="nusuk-detail">
+        <div class="nusuk-badge">Hajj Visa</div>
+        <ul class="nusuk-checklist">
+          <li>A confirmed permit number from Nusuk is required for visa application</li>
+          <li>Apply through the Saudi embassy or your country's official Hajj mission</li>
+          <li>Hajj visa is typically single-entry and tied to specific travel dates</li>
+          <li>Tourist visas cannot be used for Hajj — a dedicated Hajj visa is required</li>
+          <li class="warn">Book flights early — Hajj season prices surge significantly</li>
+          <li>Nusuk shows official Hajj flights from some countries via Saudi airlines</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nusuk-step" onclick="toggleNusuk(this)">
+      <div class="nusuk-step-header">
+        <div class="nusuk-icon">🗺️</div>
+        <div class="nusuk-step-info">
+          <div class="nusuk-step-title">Step 6: Nusuk App During Hajj</div>
+          <div class="nusuk-step-sub">Services, navigation & guides</div>
+        </div>
+        <div class="nusuk-expand">›</div>
+      </div>
+      <div class="nusuk-detail">
+        <div class="nusuk-badge">Live Services</div>
+        <ul class="nusuk-checklist">
+          <li>Show your digital Hajj permit (QR code) at checkpoints</li>
+          <li>Use the Haram navigation maps to find your way inside the Masjid</li>
+          <li>Track Jamarat crowd levels and best times to stone</li>
+          <li>Access prayer times, Qiblah direction, and dua guides</li>
+          <li>Report lost pilgrims or contact emergency services</li>
+          <li>Schedule Tawaf al-Ifadah time slots (some years require pre-booking)</li>
+          <li class="warn">Download offline maps before arrival — data can be slow in the Haram</li>
+          <li class="warn">Keep phone fully charged — carry a power bank at all times</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nusuk-step" onclick="toggleNusuk(this)">
+      <div class="nusuk-step-header">
+        <div class="nusuk-icon">🐑</div>
+        <div class="nusuk-step-info">
+          <div class="nusuk-step-title">Step 7: Hady (Sacrifice) via Nusuk</div>
+          <div class="nusuk-step-sub">Book your sacrificial animal online</div>
+        </div>
+        <div class="nusuk-expand">›</div>
+      </div>
+      <div class="nusuk-detail">
+        <div class="nusuk-badge">Hady — الهدي</div>
+        <p>The Saudi government facilitates paying for hady through official channels.</p>
+        <ul class="nusuk-checklist">
+          <li>Use the "Islamic Development Bank" (IsDB) Adahi project or the official Nusuk Hady service</li>
+          <li>Pay online — the sacrifice is performed on your behalf on Day 10 (Eid)</li>
+          <li>You receive confirmation and can proceed to halq/taqseer</li>
+          <li>Prices vary by animal type (sheep, cow share, camel share)</li>
+          <li class="link">Website: adahi.isdb.org or via Nusuk app</li>
+          <li class="warn">Do not delay halq/taqseer waiting for physical confirmation — online receipt is sufficient</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="nusuk-step" onclick="toggleNusuk(this)">
+      <div class="nusuk-step-header">
+        <div class="nusuk-icon">🆘</div>
+        <div class="nusuk-step-info">
+          <div class="nusuk-step-title">Emergency & Support</div>
+          <div class="nusuk-step-sub">Help during the pilgrimage</div>
+        </div>
+        <div class="nusuk-expand">›</div>
+      </div>
+      <div class="nusuk-detail">
+        <div class="nusuk-badge">Support</div>
+        <ul class="nusuk-checklist">
+          <li>Emergency number in Saudi Arabia: 911</li>
+          <li>Hajj Ministry hotline: 920002814</li>
+          <li>Nusuk in-app help: Settings → Help & Support</li>
+          <li>Lost & Found: report via Nusuk app or at designated lost persons centres in Mina/Makkah</li>
+          <li>Medical: free healthcare is provided to all pilgrims in the Haram and Mina by the Saudi government</li>
+          <li class="warn">Memorise your hotel name and area — it is easy to get lost near the Haram</li>
+          <li>Keep a written note of your group leader's number in your pocket (phones can die/get lost)</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  <div class="spacer"></div>
+</div>
+
+<!-- ════════════════════════════════════════
+     BOTTOM NAV
+════════════════════════════════════════ -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" id="tab-home" onclick="gotoTab('home')">
+    <span class="tab-icon">🏠</span>Home
+  </button>
+  <button class="nav-tab" id="tab-steps" onclick="gotoTab('steps')">
+    <span class="tab-icon">🗓️</span>Steps
+  </button>
+  <button class="nav-tab" id="tab-duas" onclick="gotoTab('duas')">
+    <span class="tab-icon">🤲</span>Duas
+  </button>
+  <button class="nav-tab" id="tab-pillars" onclick="gotoTab('pillars')">
+    <span class="tab-icon">⚖️</span>Pillars
+  </button>
+  <button class="nav-tab" id="tab-nusuk" onclick="gotoTab('nusuk')">
+    <span class="tab-icon">📱</span>Nusuk
+  </button>
+</nav>
+
+<script>
+// ── Navigation ──
+const screenHistory = ['screen-home'];
+
+function goto(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (screenHistory[screenHistory.length-1] !== id) screenHistory.push(id);
+  window.scrollTo(0,0);
+  updateTabs(id);
+}
+
+function goBack() {
+  screenHistory.pop();
+  const prev = screenHistory[screenHistory.length-1] || 'screen-home';
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(prev).classList.add('active');
+  window.scrollTo(0,0);
+  updateTabs(prev);
+}
+
+function gotoTab(name) {
+  screenHistory.length = 1;
+  screenHistory[0] = 'screen-' + name;
+  goto('screen-' + name);
+}
+
+function updateTabs(screenId) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const map = {
+    'screen-home': 'tab-home',
+    'screen-steps': 'tab-steps',
+    'screen-duas': 'tab-duas',
+    'screen-pillars': 'tab-pillars',
+    'screen-nusuk': 'tab-nusuk'
+  };
+  if (map[screenId]) document.getElementById(map[screenId]).classList.add('active');
+}
+
+// ── Accordions ──
+function toggleStep(card) {
+  card.classList.toggle('expanded');
+}
+function toggleDua(card) {
+  card.classList.toggle('expanded');
+}
+function toggleNusuk(step) {
+  step.classList.toggle('expanded');
+}
+
+// ── Tasbeeh Counter ──
+let count = 0;
+let dhikrIndex = 0;
+const dhikrList = [
+  { arabic: 'سُبْحَانَ اللهِ', label: 'Subhan Allah' },
+  { arabic: 'الحَمْدُ للهِ', label: 'Alhamdulillah' },
+  { arabic: 'اللهُ أَكْبَرُ', label: 'Allahu Akbar' },
+  { arabic: 'لَا إِلَهَ إِلَّا اللهُ', label: 'La ilaha illallah' },
+  { arabic: 'أَسْتَغْفِرُ اللهَ', label: 'Astaghfirullah' },
+  { arabic: 'لَبَّيْكَ اللَّهُمَّ', label: 'Labbayk Allahumma' },
+];
+
+function incrementCounter() {
+  count++;
+  document.getElementById('tasbeeh-count').textContent = count;
+  if (count >= 33 && count % 33 === 0) {
+    document.getElementById('tasbeeh-count').style.color = 'var(--green-light)';
+    setTimeout(() => document.getElementById('tasbeeh-count').style.color = 'var(--gold)', 600);
+  }
+}
+
+function nextDhikr() {
+  count = 0;
+  dhikrIndex = (dhikrIndex + 1) % dhikrList.length;
+  const d = dhikrList[dhikrIndex];
+  document.getElementById('tasbeeh-count').textContent = 0;
+  document.getElementById('tasbeeh-dhikr').textContent = d.arabic;
+  document.getElementById('tasbeeh-label').textContent = d.label;
+}
+</script>
+</body>
+</html>
